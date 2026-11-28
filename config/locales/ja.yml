@@ -1,0 +1,12 @@
+ja:
+  activerecord:
+    models:
+      book: "本"
+    attributes:
+      book:
+        title: "タイトル"
+        body: "本文"
+  errors:
+    messages:
+      blank: "を入力してください"
+      too_long: "は200文字以内で入力してください"

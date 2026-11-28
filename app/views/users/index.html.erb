@@ -1,0 +1,37 @@
+<div class="container px-5 px-sm-0">
+  <div class="row">
+    <!-- ▼ 左側：部分テンプレートの呼び出し -->
+      <%= render 'books/sidebar', book: @book %> 
+    <!-- ▲ 左側ここまで -->
+
+    <!-- ▼ 右側：ユーザー一覧 -->
+    <div class="col-md-8 offset-md-1">
+      <h2>Users</h2>
+      <table class="table table-hover table-inverse">
+        <thead>
+          <tr>
+            <th>image</th>
+            <th>name</th>
+            <th colspan="3"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr>
+              <td>
+                <% if user.profile_image.attached? && user.profile_image.blob&.persisted? %>
+                 <%= image_tag user.profile_image, size: "80x80" %>
+                <% else %>
+                  <%= image_tag "no_image.jpg", size: "80x80" rescue "No Image" %>
+                <% end %>
+              </td>
+              <td><%= user.name %></td>
+              <td><%= link_to "Show", user_path(user) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <!-- ▲ 右側ここまで -->
+  </div>
+</div>
